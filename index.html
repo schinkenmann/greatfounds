@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GREATFOUNDS // CH-001 LIVE</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Space+Mono:wght@400;700&family=VT323&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#15100a; --bg2:#1f1409; --panel:#000;
+  --cream:#fef3d6; --pink:#ff2d8c; --yellow:#ffd60a; --cyan:#00d4ff;
+  --green:#00ff85; --red:#cc0033; --purple:#7F77DD; --teal:#1d9e75;
+  --gray-d:#2c2c2a; --gray:#5F5E5A; --gray-l:#888780;
+  --display:'Bagel Fat One',Impact,'Arial Black',sans-serif;
+  --pixel:'VT323','Courier New',monospace;
+  --mono:'Space Mono','Courier New',monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--bg);color:var(--cream);font-family:var(--mono);overflow-x:hidden;cursor:none;min-height:100vh}
+body::before{content:'';position:fixed;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(0,0,0,.22) 0,rgba(0,0,0,.22) 1px,transparent 1px,transparent 3px);z-index:9998;mix-blend-mode:multiply}
+body::after{content:'';position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 40%,rgba(0,0,0,.45) 100%);z-index:9997}
+
+/* CUSTOM CURSOR */
+.cursor{position:fixed;width:36px;height:36px;pointer-events:none;z-index:10000;transform:translate(-50%,-50%);transition:width .12s ease,height .12s ease;will-change:left,top}
+.cursor svg{width:100%;height:100%;display:block}
+.cursor.over{width:46px;height:46px}
+.cur-default{display:block}.cur-grab{display:none}
+.cursor.over .cur-default{display:none}.cursor.over .cur-grab{display:block}
+.cursor-trail{position:fixed;width:6px;height:6px;border-radius:50%;background:var(--pink);pointer-events:none;z-index:9999;transform:translate(-50%,-50%);opacity:.6;mix-blend-mode:screen}
+
+/* BOOT */
+.boot{position:fixed;inset:0;background:#000;display:flex;align-items:center;justify-content:center;flex-direction:column;z-index:99999;animation:bootOut 1.6s ease-in .8s forwards}
+.boot-line{font-family:var(--pixel);color:var(--green);font-size:42px;letter-spacing:6px;animation:bk .4s steps(2) infinite}
+.boot-sub{margin-top:18px;color:var(--cream);font-family:var(--mono);font-size:11px;letter-spacing:4px;opacity:.6}
+.boot-bar{margin-top:24px;width:280px;height:6px;background:#1a1a1a;border:1px solid var(--green);position:relative;overflow:hidden}
+.boot-bar::after{content:'';position:absolute;left:0;top:0;height:100%;width:100%;background:var(--green);transform-origin:left;animation:bootBar 1.2s ease-out forwards}
+@keyframes bootBar{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes bootOut{0%{opacity:1;transform:scaleY(1)}70%{opacity:1;transform:scaleY(1)}85%{opacity:1;transform:scaleY(.015);filter:brightness(2)}100%{opacity:0;transform:scaleY(0);visibility:hidden}}
+@keyframes bk{50%{opacity:.25}}
+
+/* LAYOUT */
+.shell{max-width:1320px;margin:0 auto;padding:14px}
+.tvframe{background:var(--bg2);border:3px solid var(--gray);border-radius:8px;padding:0;overflow:hidden;position:relative}
+.statusbar{background:#000;color:var(--green);padding:8px 16px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--green);font-family:var(--pixel);font-size:18px;letter-spacing:2px;flex-wrap:wrap;gap:12px}
+.statusbar .grp{display:flex;align-items:center;gap:14px}
+.statusbar .live{color:var(--yellow)}
+.statusbar .blink{animation:bk 1s steps(2) infinite}
+.sound-toggle{background:transparent;border:1px solid var(--yellow);color:var(--yellow);padding:2px 10px;font-family:inherit;font-size:14px;letter-spacing:2px}
+.sound-toggle:hover{background:var(--yellow);color:#000}
+
+/* MASTHEAD */
+.mast{padding:36px 24px 18px;text-align:center;position:relative;overflow:hidden}
+.mast .pre{font-family:var(--pixel);font-size:18px;color:var(--pink);letter-spacing:5px;margin-bottom:8px}
+.mast h1{font-family:var(--display);font-size:clamp(64px,11vw,148px);line-height:.85;color:var(--yellow);-webkit-text-stroke:3px #000;text-stroke:3px #000;letter-spacing:-2px}
+.mast h1 .star{display:inline-block;color:var(--pink);font-family:var(--display);transform:rotate(-12deg) scale(1.05);margin:0 8px;animation:starSpin 9s linear infinite}
+@keyframes starSpin{to{transform:rotate(348deg) scale(1.05)}}
+.tagline{font-family:var(--pixel);font-size:24px;color:var(--cyan);letter-spacing:4px;margin-top:10px}
+.sticker{position:absolute;font-family:var(--display);padding:8px 14px;font-size:13px;letter-spacing:1px;box-shadow:inset 2px 2px 0 rgba(255,255,255,.45),inset -2px -2px 0 rgba(0,0,0,.55);line-height:1.05}
+.stk-1{top:18px;right:24px;background:var(--pink);color:var(--cream);transform:rotate(9deg)}
+.stk-2{top:30px;left:24px;background:var(--green);color:#000;transform:rotate(-10deg);font-size:12px}
+.stk-3{bottom:-6px;right:50%;background:var(--cream);color:var(--red);transform:rotate(-5deg);border:2px dashed var(--red);box-shadow:none;padding:6px 10px;font-size:11px;font-family:var(--mono);font-weight:700}
+
+/* EPG */
+.section{padding:0 16px 16px}
+.section-title{font-family:var(--pixel);font-size:22px;color:var(--yellow);letter-spacing:4px;padding:14px 0 10px;display:flex;align-items:center;gap:14px}
+.section-title::before{content:'';flex:0 0 24px;height:2px;background:var(--yellow)}
+.section-title::after{content:'';flex:1;height:2px;background:var(--yellow)}
+.epg{background:#000;border:2px solid var(--yellow);padding:0;overflow:hidden}
+.epg-head{display:grid;grid-template-columns:140px repeat(4,1fr);background:var(--gray-d);font-family:var(--pixel);font-size:18px;color:var(--gray-l);padding:6px 0}
+.epg-head>span{padding:4px 12px;border-right:1px solid var(--gray);text-align:center}
+.epg-head>span:first-child{color:var(--yellow);text-align:left}
+.epg-head>span:last-child{border-right:none}
+.epg-head .now{color:var(--pink)}
+.epg-row{display:grid;grid-template-columns:140px 1fr;border-top:2px solid #000}
+.ch-label{padding:14px 12px;font-family:var(--display);color:var(--cream);display:flex;flex-direction:column;justify-content:center;line-height:1}
+.ch-label .num{font-size:28px}
+.ch-label .name{font-size:12px;font-family:var(--mono);font-weight:700;letter-spacing:2px;opacity:.85;margin-top:2px}
+.slots{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;background:#000;padding:2px}
+.slot{padding:14px 10px;font-family:var(--mono);font-size:13px;line-height:1.35;transition:transform .1s ease,filter .1s;position:relative;min-height:62px}
+.slot:hover{transform:translate(-2px,-2px);filter:brightness(1.15);z-index:2}
+.slot .ttl{font-weight:700;display:block}
+.slot .sub{font-family:var(--pixel);font-size:14px;opacity:.75;letter-spacing:1px}
+.slot.live{background:var(--cream);color:#000;outline:2px solid var(--pink);outline-offset:-2px}
+.slot.live .live-tag{position:absolute;top:4px;right:6px;background:var(--pink);color:var(--cream);font-family:var(--pixel);font-size:13px;padding:0 6px;letter-spacing:1px;animation:bk 1s steps(2) infinite}
+.slot.live .sub{color:var(--pink);opacity:1}
+
+/* LAMPS row */
+.ch-lamps{background:var(--pink);color:var(--cream)}
+.r-lamps .s1{background:var(--teal);color:var(--cream)}
+.r-lamps .s2{background:#0F6E56;color:var(--cream)}
+.r-lamps .s4{background:var(--purple);color:var(--cream)}
+/* GADGETS */
+.ch-gad{background:var(--cyan);color:#000}
+.r-gad .s1{background:#185FA5;color:var(--cream)}
+.r-gad .s3{background:var(--purple);color:var(--cream)}
+.r-gad .s4{background:#378ADD;color:var(--cream)}
+/* KEYRINGS */
+.ch-key{background:var(--yellow);color:#000}
+.r-key .s1{background:#854F0B;color:#FAEEDA}
+.r-key .s2{background:#BA7517;color:var(--cream)}
+.r-key .s4{background:#EF9F27;color:#000}
+/* CURIOS */
+.ch-cur{background:var(--teal);color:var(--cream)}
+.r-cur .s1{background:#085041;color:var(--cream)}
+.r-cur .s2{background:#04342C;color:var(--cream)}
+.r-cur .s3{background:#0F6E56;color:var(--cream)}
+/* BTS */
+.ch-bts{background:var(--gray-l);color:#15100a}
+.r-bts .s1{background:#444441;color:var(--cream)}
+.r-bts .s2{background:var(--gray);color:var(--cream)}
+.r-bts .s3{background:var(--gray-d);color:var(--cream)}
+.r-bts .s4{background:#444441;color:var(--cream)}
+
+/* NOW PLAYING */
+.now-playing{margin-top:18px;background:#000;border:3px dashed var(--pink);padding:18px;display:grid;grid-template-columns:240px 1fr;gap:24px;align-items:center;position:relative}
+.now-tag{position:absolute;top:-14px;left:24px;background:var(--pink);color:var(--cream);padding:4px 14px;font-family:var(--display);font-size:14px;letter-spacing:2px;animation:bk 1.4s steps(2) infinite}
+.now-side{position:relative;display:flex;justify-content:center}
+.now-info h2{font-family:var(--display);font-size:54px;color:var(--yellow);line-height:.9;letter-spacing:-1px;-webkit-text-stroke:2px #000}
+.now-info .sub2{font-family:var(--pixel);font-size:22px;color:var(--cyan);letter-spacing:2px;margin-top:4px}
+.now-info p{font-family:var(--mono);font-size:14px;line-height:1.6;margin:14px 0;color:var(--cream)}
+.now-info .price-row{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:12px}
+.price-tag{background:var(--yellow);color:#000;padding:8px 14px;font-family:var(--display);font-size:24px;line-height:1;box-shadow:inset 2px 2px 0 rgba(255,255,255,.45),inset -2px -2px 0 rgba(0,0,0,.55)}
+.btn-tune{background:var(--cream);color:#15100a;padding:10px 20px;font-family:var(--display);font-size:18px;letter-spacing:2px;text-decoration:none;display:inline-block;box-shadow:inset 2px 2px 0 rgba(255,255,255,.55),inset -2px -2px 0 rgba(0,0,0,.4);transition:transform .08s}
+.btn-tune:hover{transform:translate(-2px,-2px)}
+.btn-tune:active{transform:translate(2px,2px);box-shadow:inset -2px -2px 0 rgba(255,255,255,.45),inset 2px 2px 0 rgba(0,0,0,.55)}
+.stars{font-family:var(--pixel);color:var(--green);font-size:18px;letter-spacing:2px}
+.stars span{color:var(--gray-l)}
+
+/* GRID PICKS */
+.picks{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-top:14px}
+.pick{background:var(--bg2);border:2px solid var(--pink);padding:14px;text-align:center;transition:transform .1s;text-decoration:none;color:inherit;display:block}
+.pick.c2{border-color:var(--cyan)}.pick.c3{border-color:var(--green)}.pick.c4{border-color:var(--yellow)}
+.pick:hover{transform:translate(-3px,-3px)}
+.pick .lab{font-family:var(--pixel);font-size:14px;color:var(--pink);letter-spacing:2px;display:block;margin-bottom:6px}
+.pick.c2 .lab{color:var(--cyan)}.pick.c3 .lab{color:var(--green)}.pick.c4 .lab{color:var(--yellow)}
+.pick .name{font-family:var(--display);font-size:18px;color:var(--cream);letter-spacing:1px}
+.pick .meta{font-family:var(--mono);font-size:11px;color:var(--gray-l);margin-top:4px;display:block}
+
+/* CATEGORIES STRIP */
+.catstrip{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px;margin-top:8px}
+.cat{padding:24px 14px;text-align:center;font-family:var(--display);font-size:24px;letter-spacing:2px;text-decoration:none;color:#000;position:relative;overflow:hidden;transition:transform .1s}
+.cat:hover{transform:translate(-3px,-3px)}
+.cat .ic{display:block;font-family:var(--pixel);font-size:30px;margin-bottom:4px;letter-spacing:0}
+.cat .ct{display:block;font-family:var(--pixel);font-size:14px;letter-spacing:2px;margin-top:4px;opacity:.7}
+.cat-1{background:var(--pink);color:var(--cream)}
+.cat-2{background:var(--cyan)}
+.cat-3{background:var(--yellow)}
+.cat-4{background:var(--green)}
+.cat-5{background:var(--purple);color:var(--cream)}
+
+/* NEWSLETTER */
+.news{margin-top:18px;background:#000;border:2px solid var(--cyan);padding:24px;display:flex;align-items:center;gap:18px;flex-wrap:wrap;position:relative;overflow:hidden}
+.news::before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(135deg,rgba(0,212,255,.05) 0,rgba(0,212,255,.05) 8px,transparent 8px,transparent 16px);pointer-events:none}
+.news h3{font-family:var(--display);color:var(--cyan);font-size:32px;line-height:.95;letter-spacing:-1px;flex:1 1 280px;position:relative}
+.news h3 small{display:block;font-family:var(--pixel);font-size:18px;color:var(--cream);letter-spacing:3px;margin-top:6px}
+.news-form{display:flex;gap:8px;flex:2 1 380px;position:relative}
+.news-form input{flex:1;padding:12px 14px;background:var(--bg);border:2px solid var(--cyan);color:var(--cream);font-family:var(--mono);font-size:14px;outline:none}
+.news-form input::placeholder{color:var(--gray-l)}
+.news-form input:focus{background:#000;border-color:var(--yellow)}
+.news-form button{background:var(--cyan);color:#000;border:none;padding:0 22px;font-family:var(--display);font-size:18px;letter-spacing:2px;cursor:none;box-shadow:inset 2px 2px 0 rgba(255,255,255,.45),inset -2px -2px 0 rgba(0,0,0,.4)}
+.news-form button:hover{background:var(--yellow)}
+
+/* TICKER */
+.ticker{margin-top:18px;background:#000;border-top:2px solid var(--yellow);border-bottom:2px solid var(--yellow);overflow:hidden;padding:8px 0}
+.ticker-track{display:flex;white-space:nowrap;animation:tk 32s linear infinite;font-family:var(--pixel);color:var(--yellow);font-size:20px;letter-spacing:3px;gap:40px;padding-left:100%}
+@keyframes tk{from{transform:translateX(0)}to{transform:translateX(-100%)}}
+
+/* FOOTER */
+.foot{padding:24px 16px;text-align:center;font-family:var(--pixel);color:var(--gray-l);font-size:16px;letter-spacing:3px;line-height:1.6}
+.foot strong{color:var(--cream);font-family:var(--display);font-size:24px;letter-spacing:1px;display:block;margin-bottom:6px}
+.foot a{color:var(--cyan);text-decoration:none;margin:0 8px}
+.foot a:hover{color:var(--pink);text-decoration:underline}
+.foot-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:18px;text-align:left;margin:18px 0;border-top:1px dashed var(--gray);padding-top:18px}
+.foot-col h4{font-family:var(--display);color:var(--yellow);font-size:18px;margin-bottom:8px}
+.foot-col a{display:block;color:var(--cream);font-family:var(--mono);font-size:12px;letter-spacing:1px;padding:2px 0;margin:0}
+.foot-col a:hover{color:var(--pink)}
+
+@media (max-width:780px){
+  .now-playing{grid-template-columns:1fr}
+  .epg-row{grid-template-columns:90px 1fr}
+  .ch-label .num{font-size:22px}
+  .slot{padding:8px 6px;font-size:11px;min-height:50px}
+  .slot .sub{font-size:12px}
+  .epg-head{grid-template-columns:90px repeat(4,1fr);font-size:14px}
+  .news{flex-direction:column;align-items:stretch}
+}
+</style>
+</head>
+<body>
+
+<!-- BOOT SCREEN -->
+<div class="boot" id="boot">
+  <div class="boot-line">▮ TUNING IN ▮</div>
+  <div class="boot-sub">CHANNEL 001 · GREATFOUNDS BROADCAST · ESTABLISHING SIGNAL</div>
+  <div class="boot-bar"></div>
+</div>
+
+<!-- CUSTOM CURSOR -->
+<div class="cursor" id="cursor">
+  <svg class="cur-default" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
+    <rect x="14" y="2" width="4" height="9" fill="#ffd60a"/>
+    <rect x="14" y="21" width="4" height="9" fill="#ffd60a"/>
+    <rect x="2" y="14" width="9" height="4" fill="#ffd60a"/>
+    <rect x="21" y="14" width="9" height="4" fill="#ffd60a"/>
+    <circle cx="16" cy="16" r="4" fill="#ff2d8c"/>
+  </svg>
+  <svg class="cur-grab" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="16" cy="16" r="13" fill="#00ff85" stroke="#000" stroke-width="2.5"/>
+    <circle cx="13" cy="13" r="3.5" fill="#000"/>
+    <circle cx="11" cy="11" r="1.5" fill="#fff"/>
+  </svg>
+</div>
+
+<div class="shell">
+
+<div class="tvframe">
+
+<!-- STATUS BAR -->
+<div class="statusbar">
+  <div class="grp">
+    <span class="live">● ON AIR <span class="blink">▮</span></span>
+    <span>CH-001 · GREATFOUNDS BROADCAST</span>
+  </div>
+  <div class="grp">
+    <span id="clock">00:00:00 GMT</span>
+    <span>INV [▮▮▮·····] 3</span>
+    <button class="sound-toggle" data-clickable id="sndtoggle">♪ AUDIO: OFF</button>
+  </div>
+</div>
+
+<!-- MASTHEAD -->
+<div class="mast">
+  <div class="sticker stk-1" data-clickable>WORLD<br>PREMIERE!</div>
+  <div class="sticker stk-2" data-clickable>★ EST. 2024 ★</div>
+  <div class="pre">▼▼▼ TONIGHT'S PROGRAMMING ▼▼▼</div>
+  <h1>GREAT<span class="star">★</span>FOUNDS</h1>
+  <div class="tagline">"TUNE IN. STACK UP. STAY FUNKY."</div>
+  <div class="sticker stk-3" data-clickable>★ FREE STICKER w/ EVERY ORDER ★</div>
+</div>
+
+<!-- EPG -->
+<div class="section">
+  <div class="section-title">▮ TONIGHT'S CHANNEL GUIDE</div>
+  <div class="epg">
+    <div class="epg-head">
+      <span>SCHEDULE ▸</span>
+      <span>21:00</span>
+      <span>22:00</span>
+      <span class="now">23:00 — NOW</span>
+      <span>00:00 — NEXT</span>
+    </div>
+
+    <div class="epg-row">
+      <div class="ch-label ch-lamps"><span class="num">CH-01</span><span class="name">LAMPS</span></div>
+      <div class="slots r-lamps">
+        <a href="#" class="slot s1" data-clickable><span class="ttl">re-runs</span><span class="sub">prismas</span></a>
+        <a href="#" class="slot s2" data-clickable><span class="ttl">big-lite</span><span class="sub">40cm sphere</span></a>
+        <a href="modulamp.html" class="slot live s3" data-clickable><span class="live-tag">●LIVE</span><span class="ttl">MODULAMP</span><span class="sub">stack &amp; glow</span></a>
+        <a href="#" class="slot s4" data-clickable><span class="ttl">light-totem</span><span class="sub">XL drop</span></a>
+      </div>
+    </div>
+
+    <div class="epg-row">
+      <div class="ch-label ch-gad"><span class="num">CH-02</span><span class="name">GADGETS</span></div>
+      <div class="slots r-gad">
+        <a href="#" class="slot s1" data-clickable><span class="ttl">desk-fix</span><span class="sub">re-run</span></a>
+        <a href="#" class="slot live s2" data-clickable><span class="live-tag">●LIVE</span><span class="ttl">KEYBANGERS</span><span class="sub">snap &amp; jangle</span></a>
+        <a href="#" class="slot s3" data-clickable><span class="ttl">cable-bois</span><span class="sub">tidy gang</span></a>
+        <a href="#" class="slot s4" data-clickable><span class="ttl">click-clack</span><span class="sub">premiere</span></a>
+      </div>
+    </div>
+
+    <div class="epg-row">
+      <div class="ch-label ch-key"><span class="num">CH-03</span><span class="name">KEYRINGS</span></div>
+      <div class="slots r-key">
+        <a href="#" class="slot s1" data-clickable><span class="ttl">tiny-tins</span><span class="sub">classic</span></a>
+        <a href="#" class="slot s2" data-clickable><span class="ttl">gummy-tags</span><span class="sub">5-pack</span></a>
+        <a href="#" class="slot live s3" data-clickable><span class="live-tag">●LIVE</span><span class="ttl">CHARM-FARM</span><span class="sub">12 new shapes</span></a>
+        <a href="#" class="slot s4" data-clickable><span class="ttl">disco-tag</span><span class="sub">soon</span></a>
+      </div>
+    </div>
+
+    <div class="epg-row">
+      <div class="ch-label ch-cur"><span class="num">CH-04</span><span class="name">CURIOS</span></div>
+      <div class="slots r-cur">
+        <a href="#" class="slot s1" data-clickable><span class="ttl">odd-shelf</span><span class="sub">re-run</span></a>
+        <a href="#" class="slot s2" data-clickable><span class="ttl">??????</span><span class="sub">classified</span></a>
+        <a href="#" class="slot s3" data-clickable><span class="ttl">wobble-pet</span><span class="sub">on-air</span></a>
+        <a href="#" class="slot live s4" data-clickable><span class="live-tag">●LIVE</span><span class="ttl">MYSTERY-BOX</span><span class="sub">€19 surprise</span></a>
+      </div>
+    </div>
+
+    <div class="epg-row">
+      <div class="ch-label ch-bts"><span class="num">CH-05</span><span class="name">B-T-S</span></div>
+      <div class="slots r-bts">
+        <a href="#" class="slot s1" data-clickable><span class="ttl">workshop</span><span class="sub">archive</span></a>
+        <a href="#" class="slot s2" data-clickable><span class="ttl">printer-cam</span><span class="sub">24/7</span></a>
+        <a href="#" class="slot s3" data-clickable><span class="ttl">about-us</span><span class="sub">the story</span></a>
+        <a href="#" class="slot s4" data-clickable><span class="ttl">contact</span><span class="sub">slide in</span></a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- NOW PLAYING FEATURED -->
+<div class="section">
+  <div class="now-playing">
+    <div class="now-tag">► NOW PLAYING</div>
+    <div class="now-side">
+      <svg viewBox="0 0 200 380" width="220" height="380" xmlns="http://www.w3.org/2000/svg" style="filter:brightness(1.05)">
+        <ellipse cx="100" cy="362" rx="58" ry="8" fill="#000" opacity=".55"/>
+        <rect x="38" y="340" width="124" height="22" rx="4" fill="#fef3d6"/>
+        <rect x="42" y="344" width="116" height="2" fill="#d3d1c7"/>
+        <rect x="48" y="262" width="104" height="80" rx="3" fill="#cc0033"/>
+        <g fill="#ff2d8c"><circle cx="68" cy="278" r="7"/><circle cx="100" cy="278" r="7"/><circle cx="132" cy="278" r="7"/><circle cx="68" cy="302" r="7"/><circle cx="100" cy="302" r="7"/><circle cx="132" cy="302" r="7"/><circle cx="68" cy="326" r="7"/><circle cx="100" cy="326" r="7"/><circle cx="132" cy="326" r="7"/></g>
+        <path d="M62 204 Q56 234 64 262 L136 262 Q144 234 138 204 Q124 190 100 190 Q76 190 62 204 Z" fill="#1d9e75" stroke="#0F6E56" stroke-width="1.5"/>
+        <path d="M76 112 Q60 146 70 178 Q80 194 100 190 Q120 194 130 178 Q140 146 124 112 Q120 106 100 106 Q80 106 76 112 Z" fill="#ff2d8c"/>
+        <path d="M68 38 Q60 66 68 94 Q72 108 100 106 Q128 108 132 94 Q140 66 132 38 Q124 30 100 30 Q76 30 68 38 Z" fill="#ffd60a"/>
+        <rect x="68" y="24" width="64" height="6" rx="1" fill="#15100a"/>
+      </svg>
+    </div>
+    <div class="now-info">
+      <h2>MODULAMP</h2>
+      <div class="sub2">► the lamp you actually build.</div>
+      <p>stack four hollow shades on a 25cm LED stick base. swap shades with any other modulamp shade — any time. no two stacks alike. except yours, twice.</p>
+      <div class="price-row">
+        <span class="price-tag">€89</span>
+        <a href="modulamp.html" class="btn-tune" data-clickable>▶ TUNE IN</a>
+        <span class="stars">★★★★★ <span>(47)</span></span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CATEGORIES STRIP -->
+<div class="section">
+  <div class="section-title">▮ CHANNEL DIRECTORY</div>
+  <div class="catstrip">
+    <a href="#" class="cat cat-1" data-clickable><span class="ic">◇◯⌬</span>LAMPS<span class="ct">12 items</span></a>
+    <a href="#" class="cat cat-2" data-clickable><span class="ic">▤▥▦</span>GADGETS<span class="ct">28 items</span></a>
+    <a href="#" class="cat cat-3" data-clickable><span class="ic">○●◐</span>KEYRINGS<span class="ct">41 items</span></a>
+    <a href="#" class="cat cat-4" data-clickable><span class="ic">✦✧✶</span>CURIOS<span class="ct">9 items</span></a>
+    <a href="#" class="cat cat-5" data-clickable><span class="ic">▮▯▮</span>B-T-S<span class="ct">workshop</span></a>
+  </div>
+</div>
+
+<!-- ALSO SHOWING / PICKS -->
+<div class="section">
+  <div class="section-title">▮ ALSO SHOWING TONIGHT</div>
+  <div class="picks">
+    <a href="#" class="pick" data-clickable>
+      <span class="lab">▢ ALSO SHOWING</span>
+      <span class="name">BIG-LITE 40cm</span>
+      <span class="meta">XL totem · €129</span>
+    </a>
+    <a href="#" class="pick c2" data-clickable>
+      <span class="lab">▢ PICKED FOR YOU</span>
+      <span class="name">CHARM-FARM</span>
+      <span class="meta">12 keyrings · €24</span>
+    </a>
+    <a href="#" class="pick c3" data-clickable>
+      <span class="lab">▢ WORKSHOP DROP</span>
+      <span class="name">WOBBLE-PET</span>
+      <span class="meta">desk friend · €19</span>
+    </a>
+    <a href="#" class="pick c4" data-clickable>
+      <span class="lab">▢ FRESH OFF PRINTER</span>
+      <span class="name">PRISMA-LITE</span>
+      <span class="meta">clip lamp · €49</span>
+    </a>
+  </div>
+</div>
+
+<!-- NEWSLETTER -->
+<div class="section">
+  <div class="news">
+    <h3>SUBSCRIBE TO<br>THE BROADCAST<small>▼ ONE EMAIL · FRIDAY DROPS · 10% WELCOME OFF</small></h3>
+    <form class="news-form" onsubmit="event.preventDefault();this.querySelector('button').textContent='✓ TUNED IN'">
+      <input type="email" placeholder="your@signal.com" required>
+      <button type="submit" data-clickable>JOIN ▸</button>
+    </form>
+  </div>
+</div>
+
+<!-- TICKER -->
+<div class="ticker">
+  <div class="ticker-track">
+    <span>★ NEW DROPS EVERY FRIDAY 21:00 CET</span>
+    <span>★ SHIPPING WORLDWIDE FROM BERLIN</span>
+    <span>★ MODULAMP V2 IN STOCK</span>
+    <span>★ JOIN THE NEWSLETTER → 10% OFF</span>
+    <span>★ NO TWO STACKS ALIKE</span>
+    <span>★ SUPPORT SMALL WEIRD MAKERS</span>
+    <span>★ PRINTED FRESH IN BERLIN</span>
+    <span>★ STAY FUNKY</span>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<div class="foot">
+  <div class="foot-grid">
+    <div class="foot-col">
+      <h4>SHOP</h4>
+      <a href="#" data-clickable>Lamps</a>
+      <a href="#" data-clickable>Gadgets</a>
+      <a href="#" data-clickable>Keyrings</a>
+      <a href="#" data-clickable>Curios</a>
+      <a href="#" data-clickable>Mystery Box</a>
+    </div>
+    <div class="foot-col">
+      <h4>STUDIO</h4>
+      <a href="#" data-clickable>About</a>
+      <a href="#" data-clickable>Workshop Cam</a>
+      <a href="#" data-clickable>Process</a>
+      <a href="#" data-clickable>Press kit</a>
+    </div>
+    <div class="foot-col">
+      <h4>HELP</h4>
+      <a href="#" data-clickable>Shipping</a>
+      <a href="#" data-clickable>Returns</a>
+      <a href="#" data-clickable>Care guide</a>
+      <a href="#" data-clickable>Contact</a>
+    </div>
+    <div class="foot-col">
+      <h4>FOLLOW</h4>
+      <a href="#" data-clickable>Instagram</a>
+      <a href="#" data-clickable>TikTok</a>
+      <a href="#" data-clickable>Pinterest</a>
+      <a href="#" data-clickable>Newsletter</a>
+    </div>
+  </div>
+  <strong>GREATFOUNDS</strong>
+  ▼ printed fresh in berlin · made by hand · shipped with stickers ▼<br>
+  <a href="#" data-clickable>imprint</a>·<a href="#" data-clickable>privacy</a>·<a href="#" data-clickable>terms</a>
+  <div style="margin-top:14px;font-size:12px;opacity:.5">© MMXXV · all signals reserved · transmission good</div>
+</div>
+
+</div><!-- /tvframe -->
+</div><!-- /shell -->
+
+<script>
+// CUSTOM CURSOR
+const cur = document.getElementById('cursor');
+let cx = window.innerWidth/2, cy = window.innerHeight/2;
+let tx = cx, ty = cy;
+document.addEventListener('mousemove', e => { tx = e.clientX; ty = e.clientY; });
+function tick(){
+  cx += (tx-cx)*0.32; cy += (ty-cy)*0.32;
+  cur.style.left = cx+'px'; cur.style.top = cy+'px';
+  requestAnimationFrame(tick);
+}
+tick();
+document.querySelectorAll('[data-clickable]').forEach(el=>{
+  el.addEventListener('mouseenter',()=>cur.classList.add('over'));
+  el.addEventListener('mouseleave',()=>cur.classList.remove('over'));
+});
+
+// CLOCK
+function clock(){
+  const d = new Date();
+  const h = String(d.getUTCHours()).padStart(2,'0');
+  const m = String(d.getUTCMinutes()).padStart(2,'0');
+  const s = String(d.getUTCSeconds()).padStart(2,'0');
+  const el = document.getElementById('clock');
+  if(el) el.textContent = `${h}:${m}:${s} GMT`;
+}
+clock(); setInterval(clock,1000);
+
+// SOUND TOGGLE (fake — flips label, plays tiny beep on toggle)
+let soundOn = false;
+let actx = null;
+function beep(freq, dur){
+  if(!soundOn) return;
+  if(!actx) actx = new (window.AudioContext||window.webkitAudioContext)();
+  const o = actx.createOscillator(), g = actx.createGain();
+  o.type='square'; o.frequency.value = freq;
+  g.gain.value = 0.02;
+  o.connect(g); g.connect(actx.destination);
+  o.start(); o.stop(actx.currentTime + dur);
+}
+const snd = document.getElementById('sndtoggle');
+snd.addEventListener('click', e=>{
+  e.preventDefault();
+  soundOn = !soundOn;
+  snd.textContent = '♪ AUDIO: ' + (soundOn?'ON':'OFF');
+  if(soundOn){ if(!actx) actx = new (window.AudioContext||window.webkitAudioContext)(); beep(880,.08); setTimeout(()=>beep(1320,.08),90); }
+});
+document.querySelectorAll('[data-clickable]').forEach(el=>{
+  el.addEventListener('click',()=>beep(660,.04));
+});
+
+// Sticker idle wobble
+document.querySelectorAll('.sticker').forEach((s,i)=>{
+  s.style.animation = `stkw 4.${i}s ease-in-out infinite`;
+});
+const sty = document.createElement('style');
+sty.textContent = `@keyframes stkw { 0%,100% { transform: rotate(var(--r,0deg)) translateY(0); } 50% { transform: rotate(calc(var(--r,0deg) + 2deg)) translateY(-2px); } }`;
+document.head.appendChild(sty);
+
+// Remove boot screen from DOM after fade
+setTimeout(()=>{const b=document.getElementById('boot');if(b)b.remove();}, 2600);
+</script>
+
+</body>
+</html>
